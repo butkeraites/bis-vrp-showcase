@@ -10,7 +10,7 @@ import { loadInstance, hgs } from "./hgs.mjs";
 const instPath = process.argv[2];
 const opts = JSON.parse(process.argv[3] || "{}");
 const json = JSON.parse(readFileSync(instPath, "utf8"));
-const inst = loadInstance(json, { capacity: json.capacity, seed: opts.seed ?? 42 });
+const inst = loadInstance(json, { capacity: json.capacity });
 const res = hgs(inst, opts);
 process.stdout.write(
   JSON.stringify({

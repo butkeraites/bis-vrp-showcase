@@ -16,7 +16,7 @@ set C := 1..n;                       # customers
 set N := 0..n;                       # nodes (0 = depot)
 
 param d {N, N} >= 0;                 # distance i -> j (rounded Euclidean)
-param q {C}   >= 0;                  # customer demand
+param q {C}   >  0;                  # customer demand (>0: keeps MTZ subtour elimination valid)
 param Q       >  0;                  # vehicle capacity
 param K integer >= 1;                # vehicles available
 

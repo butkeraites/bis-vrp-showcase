@@ -117,15 +117,8 @@ def pyvrp_full(seconds):
     t0 = time.perf_counter()
     res = Model.from_data(data).solve(stop=MaxRuntime(seconds), seed=1, display=False)
     secs = time.perf_counter() - t0
-    def visits(r):
-        try:
-            return [int(a.location) for a in r]  # PyVRP 0.14: iterate ScheduledActivity
-        except Exception:
-            try:
-                return [int(c) for c in r.visits()]
-            except Exception:
-                return []
-    routes = [visits(r) for r in res.best.routes()]
+    # PyVRP 0.14: a Route iterates ScheduledActivity; client stops carry .idx
+    routes = [[a.idx for a in r if a.is_client] for r in res.best.routes()]
     return res.cost(), len(routes), res.is_feasible(), secs, routes
 
 

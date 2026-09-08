@@ -8,3 +8,4 @@ results/_slice_*.vrp
 
 results/_loggi_*.vrp
 results/_loggi_*.json
+results/_cvrp_*.json

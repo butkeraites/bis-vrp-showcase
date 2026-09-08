@@ -29,24 +29,27 @@ solution** — no fabricated data. Data posture (cite vs. use) is spelled out in
   BIS's `hgs.mjs` matches 4830 in 0.12 s; **PyVRP reproduces the full best-known 27,591 (0.00%)** in 8 s.
 - **Loggi (Brazil, MIT data — recovered from the Internet Archive):** done. `python scripts/run_loggi.py`
   → `results/loggi.json`: on the real 1,765-delivery Rio de Janeiro instance, **PyVRP finds 1,140.7 km /
-  55 vehicles in ~45 s**; exact + `hgs.mjs` agree at 31.92 km on a 12-stop slice (HiGHS cannot even prove
-  optimality at 12 here — the exact wall is dramatic when the metaheuristic solves 1,765 in under a minute).
+  55 vehicles in under a minute**; exact + `hgs.mjs` agree at 31.92 km on a 12-stop slice (HiGHS cannot even
+  prove optimality at 12 here — the exact wall is dramatic when the metaheuristic solves 1,765 that fast).
 
 ## Run
 
 ```bash
 python -m pip install -r requirements.txt
-python -m amplpy.modules install highs coin      # MIP + NLP solvers (free demo; CE license for large)
-python scripts/run_vrptw.py
+python -m amplpy.modules install highs coin      # MIP solver (HiGHS/CBC); free demo, CE license for large
+python scripts/run_vrptw.py      # VRPTW: exact slice + PyVRP vs published best-known
+python scripts/run_cvrp.py       # CVRP: exact wall + BIS HGS + PyVRP (Amazon anchor)
+python scripts/run_loggi.py      # Loggi: real Rio instance at scale
 ```
 
 ## Layout
 
 ```
-model/    vrptw.mod  (+ cvrp.mod planned)      AMPL formulations
-scripts/  run_vrptw.py                          solve + write results/*.json
-data/     vrplib/*.{vrp,sol}  LICENSE-notes.md  benchmark instances + provenance
-results/  vrptw.json                            committed solve outputs
+model/    cvrp.mod  vrptw.mod                     AMPL formulations
+scripts/  run_cvrp.py  run_vrptw.py  run_loggi.py solve + write results/*.json
+solve/    hgs.mjs  rng.mjs  hgs_run.mjs           the BIS HGS engine, run headless via node
+data/     vrplib/*.{vrp,sol}  loggi/*.json  LICENSE-notes.md
+results/  cvrp.json  vrptw.json  loggi.json       committed solve outputs
 ```
 
 Built with the help of [Claude Code](https://claude.com/claude-code).

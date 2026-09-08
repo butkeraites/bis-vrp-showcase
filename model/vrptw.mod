@@ -48,6 +48,10 @@ subject to time_link {i in N, j in C: i <> j}:
 subject to tw_open  {i in N}: t[i] >= ea[i];
 subject to tw_close {i in N}: t[i] <= la[i];
 
+# a vehicle must also return to the depot within its horizon (completes the VRPTW)
+subject to return_time {i in C}:
+    t[i] + svc[i] + d[i, 0] <= la[0] + bigM[i, 0] * (1 - x[i, 0]);
+
 # capacity via MTZ load propagation
 subject to load_link {i in C, j in C: i <> j}:
     u[j] >= u[i] + q[j] - Q * (1 - x[i, j]);

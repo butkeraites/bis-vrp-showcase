@@ -38,7 +38,7 @@
     "customers": 25,
     "ampl_optimum": 617.1,
     "proven_optimal": true,
-    "ampl_seconds": 0.06,
+    "ampl_seconds": 0.07,
     "vehicles": 8,
     "pyvrp_on_slice": 617.1,
     "heuristic_matches_optimum": true,
