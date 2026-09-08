@@ -1,0 +1,199 @@
+{
+  "anchor": "ORTEC / EURO-NeurIPS 2022 (cited); solved on public Solomon VRPTW",
+  "convention": "DIMACS (Euclidean x10, truncated)",
+  "full": [
+    {
+      "instance": "C101",
+      "customers": 100,
+      "pyvrp": 827.3,
+      "bks": 827.3,
+      "gap_pct": 0.0,
+      "vehicles": 10,
+      "feasible": true,
+      "seconds": 8.0
+    },
+    {
+      "instance": "R101",
+      "customers": 100,
+      "pyvrp": 1637.7,
+      "bks": 1637.7,
+      "gap_pct": 0.0,
+      "vehicles": 20,
+      "feasible": true,
+      "seconds": 8.0
+    },
+    {
+      "instance": "RC101",
+      "customers": 100,
+      "pyvrp": 1635.7,
+      "bks": 1619.8,
+      "gap_pct": 0.98,
+      "vehicles": 16,
+      "feasible": true,
+      "seconds": 8.0
+    }
+  ],
+  "exact": {
+    "instance": "R101[:25]",
+    "customers": 25,
+    "ampl_optimum": 617.1,
+    "proven_optimal": true,
+    "ampl_seconds": 0.06,
+    "vehicles": 8,
+    "pyvrp_on_slice": 617.1,
+    "heuristic_matches_optimum": true,
+    "routes": [
+      [
+        2,
+        21,
+        3,
+        24,
+        25
+      ],
+      [
+        5,
+        16,
+        6
+      ],
+      [
+        7,
+        8,
+        17
+      ],
+      [
+        11,
+        19,
+        10
+      ],
+      [
+        12,
+        9,
+        20,
+        1
+      ],
+      [
+        14,
+        15,
+        13
+      ],
+      [
+        18
+      ],
+      [
+        23,
+        22,
+        4
+      ]
+    ],
+    "depot": [
+      35.0,
+      35.0
+    ],
+    "coords": [
+      [
+        35.0,
+        35.0
+      ],
+      [
+        41.0,
+        49.0
+      ],
+      [
+        35.0,
+        17.0
+      ],
+      [
+        55.0,
+        45.0
+      ],
+      [
+        55.0,
+        20.0
+      ],
+      [
+        15.0,
+        30.0
+      ],
+      [
+        25.0,
+        30.0
+      ],
+      [
+        20.0,
+        50.0
+      ],
+      [
+        10.0,
+        43.0
+      ],
+      [
+        55.0,
+        60.0
+      ],
+      [
+        30.0,
+        60.0
+      ],
+      [
+        20.0,
+        65.0
+      ],
+      [
+        50.0,
+        35.0
+      ],
+      [
+        30.0,
+        25.0
+      ],
+      [
+        15.0,
+        10.0
+      ],
+      [
+        30.0,
+        5.0
+      ],
+      [
+        10.0,
+        20.0
+      ],
+      [
+        5.0,
+        30.0
+      ],
+      [
+        20.0,
+        40.0
+      ],
+      [
+        15.0,
+        60.0
+      ],
+      [
+        45.0,
+        65.0
+      ],
+      [
+        45.0,
+        20.0
+      ],
+      [
+        45.0,
+        10.0
+      ],
+      [
+        55.0,
+        5.0
+      ],
+      [
+        65.0,
+        35.0
+      ],
+      [
+        65.0,
+        20.0
+      ]
+    ]
+  }
+}
