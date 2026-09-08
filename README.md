@@ -24,7 +24,13 @@ solution** — no fabricated data. Data posture (cite vs. use) is spelled out in
     (0.00%)**, **RC101 1635.7 (+0.98%)** in ~8 s each.
   - AMPL VRPTW MILP proves the optimum on a 25-customer slice of R101 (**617.1**, 0.06 s), and PyVRP
     reaches that same optimum on the slice.
-- **Amazon last-mile (CVRP on CVRPLIB) and Loggi (MIT data):** in progress.
+- **Amazon last-mile (CVRP on CVRPLIB — cited):** done. `python scripts/run_cvrp.py` → `results/cvrp.json`:
+  AMPL proves the optimum to a 12-customer slice of X-n101-k25 (4830, 17.7 s) then hits the wall at 14;
+  BIS's `hgs.mjs` matches 4830 in 0.12 s; **PyVRP reproduces the full best-known 27,591 (0.00%)** in 8 s.
+- **Loggi (Brazil, MIT data — recovered from the Internet Archive):** done. `python scripts/run_loggi.py`
+  → `results/loggi.json`: on the real 1,765-delivery Rio de Janeiro instance, **PyVRP finds 1,140.7 km /
+  55 vehicles in ~45 s**; exact + `hgs.mjs` agree at 31.92 km on a 12-stop slice (HiGHS cannot even prove
+  optimality at 12 here — the exact wall is dramatic when the metaheuristic solves 1,765 in under a minute).
 
 ## Run
 

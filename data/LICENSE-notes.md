@@ -27,12 +27,17 @@ committed here; non-commercial enterprise datasets are cited, never redistribute
   (2022), DOI 10.1287/trsc.2022.1173. The **data is CC BY-NC 4.0** — cited for the scale of the
   last-mile problem; the reproducible solve runs on the public CVRPLIB benchmark.
 
-## Solved on the enterprise's own data (planned, permissive license)
+## Solved on the enterprise's own data (permissive license, recovered)
 
-- **Loggi Benchmark for Urban Deliveries (loggibud)** — https://github.com/loggi/loggibud, **MIT
-  licensed**, synthesized from public sources (IBGE + OpenStreetMap) and representative of the
-  Brazilian carrier Loggi's last-mile operations, with real street distances. Usable and
-  redistributable; the one case solved on the enterprise's own data.
+- **Loggi Benchmark for Urban Deliveries (loggibud)** — **MIT licensed**, synthesized from public
+  sources (IBGE + OpenStreetMap) and representative of the Brazilian carrier Loggi's last-mile
+  operations. The canonical repo (github.com/loggi/loggibud) and its S3 dataset
+  (`loggibud.s3.amazonaws.com/dataset.zip`) have been **taken offline** (both 404 as of 2026-09).
+  The Rio de Janeiro instance in `loggi/cvrp-2-rj-27.json` (1,765 deliveries) was **recovered from
+  the Internet Archive** snapshot of that dataset (Wayback capture 2024-07-24) and is committed here
+  under its MIT license so the case remains reproducible. Distances are an equirectangular projection
+  of the real lat/lng to metres (great-circle-accurate at city scale); loggibud's own 12 GB OSRM road
+  matrix is not redistributed.
 
 Every objective reported in `results/` is produced by an actual solve and validated against a
 published optimum or best-known solution; nothing is fabricated.

@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 *.lic
 results/_slice_*.vrp
+
+results/_loggi_*.vrp
+results/_loggi_*.json
