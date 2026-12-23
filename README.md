@@ -53,3 +53,12 @@ results/  cvrp.json  vrptw.json  loggi.json       committed solve outputs
 ```
 
 Built with the help of [Claude Code](https://claude.com/claude-code).
+
+## About BIS
+
+Built by **BIS — Butkeraites Intelligent Solutions LLC**, an AI consulting firm in Kennesaw, Georgia
+(Cobb County, Metro Atlanta). We build decision tools, AI lead generation and CRM automation for small
+and mid-sized businesses.
+
+- Website: [bisdecisions.com](https://bisdecisions.com)
+- Live vehicle routing demo: [bisdecisions.com/demos/vehicle-routing](https://bisdecisions.com/demos/vehicle-routing)
